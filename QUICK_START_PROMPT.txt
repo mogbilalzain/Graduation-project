@@ -1,0 +1,139 @@
+QUICK START: Build Complete Student Journey System (Arabic RTL)
+
+OVERVIEW:
+Build end-to-end student lifecycle management from admission to graduation for Al-Nasr Technical University using Laravel 10+, Tailwind CSS, MySQL.
+
+8 MAIN PHASES:
+
+1. ADMISSION & APPLICATION
+   - Public application form (4 steps: program, personal, academic, documents)
+   - Application status tracking page
+   - Registrar review interface (list, detail, accept/reject)
+   - Auto-ranking algorithm
+   - Document upload (ID, certificate, transcript, photo)
+
+2. ACCOUNT CREATION
+   - Auto-create user account when accepted
+   - Generate student ID (format: YYYYPPSSSS)
+   - Send welcome email with credentials
+   - Account activation page
+   - First-time login wizard (5 steps)
+
+3. STUDENT ONBOARDING
+   - Dashboard with quick stats (GPA, credits, courses, next class)
+   - Current enrollments list
+   - Quick actions panel
+   - Profile management (personal, academic, contact, documents, settings)
+   - Complete profile wizard
+
+4. COURSE REGISTRATION
+   - Available courses with filters
+   - Register/drop courses
+   - 6 validation checks:
+     * Registration window
+     * Prerequisites
+     * Capacity
+     * Time conflicts
+     * Credit limit (18 max)
+     * No duplicates
+   - Waitlist management
+   - My registration panel
+
+5. SCHEDULE & COURSES
+   - Calendar view (weekly grid)
+   - List view
+   - Course details pages
+   - Course materials
+   - Assignments submission
+   - Export to PDF/iCal
+
+6. GRADES & GPA
+   - Grades view (current + history)
+   - Grade breakdown per course
+   - Term GPA + Cumulative GPA
+   - GPA trend chart
+   - What-if calculator
+   - Grade change requests
+
+7. ACADEMIC PROGRESS
+   - Degree audit (requirements tracking)
+   - Progress bars by category
+   - Completed/in-progress/remaining courses
+   - Academic standing (Dean's List, Good Standing, Probation, etc.)
+   - Improvement plans
+
+8. GRADUATION
+   - Eligibility checker
+   - Graduation application (6 steps)
+   - Transcript view/download (official/unofficial)
+   - Digital diploma
+   - Exit survey
+
+KEY FEATURES:
+✅ RTL support (Arabic primary)
+✅ Responsive design (mobile-first)
+✅ Real-time validation
+✅ File uploads (secure storage)
+✅ Email notifications
+✅ Audit logging
+✅ Role-based access (student, registrar, admin)
+✅ Waitlist auto-processing
+✅ GPA auto-calculation
+✅ WCAG 2.1 AA accessible
+
+TECHNICAL STACK:
+- Laravel 10+ (Blade templates)
+- Tailwind CSS 3.x
+- MySQL 8.0
+- Font Awesome / Heroicons
+- Chart.js (for graphs)
+- Spatie Laravel Permission
+- Queue jobs for heavy tasks
+
+CONTROLLERS NEEDED:
+1. ApplicationController (admission)
+2. ApplicationReviewController (registrar)
+3. DashboardController (student home)
+4. ProfileController (student profile)
+5. RegistrationController (course registration)
+6. ScheduleController (timetable)
+7. CourseController (course details)
+8. GradesController (grades view)
+9. DegreeAuditController (progress tracking)
+10. GraduationController (graduation processing)
+
+SERVICES NEEDED:
+1. StudentAccountService (account creation)
+2. CourseRegistrationService (registration logic)
+3. GpaCalculationService (GPA calculations)
+4. DegreeAuditService (requirement checking)
+5. GraduationService (graduation eligibility)
+
+COLOR SCHEME:
+- Primary: #1e40af (Blue)
+- Secondary: #0891b2 (Cyan)
+- Success: #10b981 (Green)
+- Warning: #f59e0b (Amber)
+- Danger: #ef4444 (Red)
+
+ROUTES PREFIX:
+- /apply (public)
+- /student/* (authenticated students)
+- /registrar/applications/* (registrar staff)
+
+BUILD ORDER (RECOMMENDED):
+Phase 3 → Phase 4 → Phase 6 → Phase 1 → Phase 2 → Phase 7 → Phase 8 → Phase 5
+
+VALIDATION RULES:
+- National ID: 10 digits, unique
+- Email: valid format, unique
+- Phone: international format
+- GPA: 0-4.00 range
+- Files: specific types, max 5MB
+- Dates: logical ranges
+- Credits: within limits
+
+START CODING NOW:
+Create professional, production-ready student journey system with all features, proper validation, security, and beautiful Arabic RTL UI using Tailwind CSS.
+
+

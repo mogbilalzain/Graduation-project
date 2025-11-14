@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login - Preview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600" rel="stylesheet" />
+    <style>
+        body { font-family: 'Figtree', sans-serif; }
+    </style>
+</head>
+<body class="antialiased bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Language Switcher -->
+    <div class="absolute top-4 right-4 z-10">
+        <div class="flex items-center space-x-2 bg-white rounded-lg px-3 py-1.5 shadow-sm">
+            <a href="#" class="text-sm font-bold text-blue-600">EN</a>
+            <span class="text-gray-400">|</span>
+            <a href="#" class="text-sm text-gray-600 hover:text-gray-800">العربية</a>
+        </div>
+    </div>
+
+    <div class="flex items-center justify-center min-h-screen px-4 sm:px-6 lg:px-8">
+        <div class="w-full max-w-md">
+            <!-- University Logo/Header -->
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-600 rounded-full mb-4">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-900">Al Nasr University</h1>
+                <p class="mt-2 text-sm text-gray-600">Student Portal - Sign in to access your account</p>
+            </div>
+
+            <!-- Login Card -->
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                <div class="px-8 py-10">
+                    <!-- Success Message Example -->
+                    <div class="mb-6 p-4 bg-green-50 border-l-4 border-green-500 text-green-700">
+                        <p class="text-sm">Welcome back! You have successfully logged in.</p>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form class="space-y-6">
+                        <!-- Email/Student ID Field -->
+                        <div>
+                            <label for="login" class="block text-sm font-medium text-gray-700 mb-2">
+                                Email or Student ID
+                            </label>
+                            <input 
+                                id="login" 
+                                name="login" 
+                                type="text" 
+                                required 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+                                placeholder="Enter your email or student ID"
+                            />
+                            <p class="mt-1 text-xs text-gray-500">
+                                You can use either your email address or student ID number
+                            </p>
+                        </div>
+
+                        <!-- Password Field -->
+                        <div>
+                            <label for="password" class="block text-sm font-medium text-gray-700 mb-2">
+                                Password
+                            </label>
+                            <input 
+                                id="password" 
+                                name="password" 
+                                type="password" 
+                                required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+                                placeholder="Enter your password"
+                            />
+                        </div>
+
+                        <!-- Remember Me & Forgot Password -->
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <input 
+                                    id="remember" 
+                                    name="remember" 
+                                    type="checkbox" 
+                                    class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                                />
+                                <label for="remember" class="ml-2 text-sm text-gray-700">
+                                    Remember me
+                                </label>
+                            </div>
+
+                            <a href="#" class="text-sm text-blue-600 hover:text-blue-800">
+                                Forgot password?
+                            </a>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button 
+                            type="submit" 
+                            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                        >
+                            Sign In
+                        </button>
+                    </form>
+
+                    <!-- Social Login Placeholder -->
+                    <div class="mt-8">
+                        <div class="relative">
+                            <div class="absolute inset-0 flex items-center">
+                                <div class="w-full border-t border-gray-300"></div>
+                            </div>
+                            <div class="relative flex justify-center text-sm">
+                                <span class="px-4 bg-white text-gray-500">Or continue with</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 grid grid-cols-2 gap-3">
+                            <button 
+                                type="button" 
+                                disabled
+                                class="w-full inline-flex justify-center items-center px-4 py-2.5 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                                <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.332,0-6.033-2.701-6.033-6.032s2.701-6.032,6.033-6.032c1.498,0,2.866,0.549,3.921,1.453l2.814-2.814C17.503,2.988,15.139,2,12.545,2C7.021,2,2.543,6.477,2.543,12s4.478,10,10.002,10c8.396,0,10.249-7.85,9.426-11.748L12.545,10.239z"/>
+                                </svg>
+                                Google
+                            </button>
+                            <button 
+                                type="button" 
+                                disabled
+                                class="w-full inline-flex justify-center items-center px-4 py-2.5 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                                <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M13.397,20.997v-8.196h2.765l0.411-3.209h-3.176V7.548c0-0.926,0.258-1.56,1.587-1.56h1.684V3.127C15.849,3.039,15.025,2.997,14.201,3c-2.444,0-4.122,1.492-4.122,4.231v2.355H7.332v3.209h2.753v8.202H13.397z"/>
+                                </svg>
+                                Facebook
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Links -->
+                <div class="px-8 py-6 bg-gray-50 border-t border-gray-200">
+                    <div class="text-center text-sm text-gray-600">
+                        <a href="#" class="font-medium text-blue-600 hover:text-blue-800">
+                            Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Note -->
+            <div class="mt-6 text-center text-xs text-gray-600">
+                <p>© 2024 Al Nasr University. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

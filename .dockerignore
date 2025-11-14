@@ -1,0 +1,17 @@
+node_modules/
+vendor/
+.env
+.git/
+.gitignore
+.dockerignore
+*.log
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+bootstrap/cache/*
+public/storage
+public/hot
+.DS_Store
+Thumbs.db
+

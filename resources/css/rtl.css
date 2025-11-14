@@ -1,0 +1,60 @@
+html[dir="rtl"] {
+    direction: rtl;
+}
+
+html[dir="rtl"] body {
+    text-align: right;
+    font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* RTL Spacing */
+html[dir="rtl"] .ms-2 {
+    margin-inline-start: 0.5rem;
+    margin-inline-end: 0;
+}
+
+html[dir="rtl"] .ms-5 {
+    margin-inline-start: 1.25rem;
+    margin-inline-end: 0;
+}
+
+html[dir="rtl"] .me-2 {
+    margin-inline-end: 0.5rem;
+    margin-inline-start: 0;
+}
+
+/* RTL Text Alignment */
+html[dir="rtl"] .text-start {
+    text-align: right !important;
+}
+
+html[dir="rtl"] .text-end {
+    text-align: left !important;
+}
+
+/* RTL Flexbox */
+html[dir="rtl"] .flex-row-reverse {
+    flex-direction: row;
+}
+
+/* Arabic Font Optimization */
+html[dir="rtl"] {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* RTL Table Alignment */
+html[dir="rtl"] table th,
+html[dir="rtl"] table td {
+    text-align: right;
+}
+
+/* RTL Forms */
+html[dir="rtl"] input[type="text"],
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="password"],
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+    text-align: right;
+}
+

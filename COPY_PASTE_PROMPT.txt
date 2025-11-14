@@ -1,0 +1,133 @@
+CREATE: Modern Arabic Landing Page for Al-Nasr University
+
+TECH STACK:
+- Laravel 10+ Blade templates
+- Tailwind CSS 3.x
+- Alpine.js for interactions
+- RTL layout (Arabic)
+- Responsive design
+
+DESIGN REQUIREMENTS:
+
+1. COLOR PALETTE:
+   Primary: #1e40af (Blue)
+   Secondary: #0891b2 (Cyan)  
+   Accent: #f59e0b (Amber)
+   Gradients: from-blue-900 via-blue-700 to-cyan-600
+
+2. TYPOGRAPHY:
+   Font: 'Cairo', 'Tajawal', sans-serif
+   Hero: text-5xl md:text-7xl font-bold
+   Sections: text-3xl md:text-4xl
+
+PAGE SECTIONS:
+
+A. STICKY NAVIGATION BAR
+   - Logo (right side for RTL)
+   - Links: الرئيسية | البرامج | القبول | عن الجامعة | اتصل بنا
+   - Language toggle (AR/EN)
+   - CTA: "قدّم الآن" (gradient button)
+   - Mobile hamburger menu
+   - Transparent bg with backdrop-blur
+
+B. HERO SECTION (Full height)
+   Headline: "ابدأ رحلتك الأكاديمية في جامعة النصر"
+   Subheadline: "تعليم متميز، مستقبل مشرق، وفرص لا حدود لها"
+   CTAs:
+   - Primary: "قدّم طلب القبول" (large gradient)
+   - Secondary: "تعرّف على برامجنا" (outline)
+   Stats (animated counters):
+   - 10,000+ طالب
+   - 50+ برنامج أكاديمي  
+   - 95% نسبة التوظيف
+   - 30+ عام من التميز
+   Background: Gradient overlay on image
+
+C. ABOUT SECTION
+   Title: "لماذا جامعة النصر؟"
+   3-column grid with icon cards:
+   1. تعليم متميز 🎓
+   2. بيئة أكاديمية حديثة 🏛️
+   3. دعم مستمر للطلاب 🤝
+
+D. PROGRAMS SECTION  
+   Title: "برامجنا الأكاديمية"
+   Grid of 6 program cards:
+   - هندسة الحاسوب
+   - إدارة الأعمال
+   - الطب والجراحة
+   - الهندسة المعمارية
+   - علوم الحاسب
+   - العلاقات الدولية
+   Each card: Icon + Name + Duration + Degree + Description + Button
+
+E. ADMISSION PROCESS
+   Title: "خطوات التقديم"
+   Horizontal timeline (4 steps):
+   1. املأ الاستمارة الإلكترونية 📝
+   2. ارفع المستندات المطلوبة 📄
+   3. انتظر المراجعة 🔍
+   4. استلم قرار القبول ✅
+
+F. FEATURES SECTION
+   Title: "مزايا الدراسة معنا"
+   Alternating layout (3 features):
+   1. نظام إدارة إلكتروني متطور
+   2. دعم مالي ومنح دراسية  
+   3. فرص توظيف وتدريب
+
+G. TESTIMONIALS
+   Title: "ماذا يقول طلابنا؟"
+   Slider with 3 testimonial cards:
+   - Student photo (circular)
+   - Quote (2-3 lines)
+   - Name, Program, Rating
+
+H. STATS SECTION
+   Title: "جامعة النصر بالأرقام"
+   4-column grid with animated counters
+
+I. FINAL CTA
+   Gradient background
+   Headline: "هل أنت مستعد لبدء رحلتك؟"
+   Large CTA: "قدّم طلب القبول الآن"
+
+J. FOOTER
+   4 columns:
+   1. University info + social media
+   2. روابط سريعة
+   3. معلومات الاتصال
+   4. Newsletter signup
+   Bottom: © 2025 جامعة النصر
+
+ANIMATIONS:
+✅ Fade-in on scroll
+✅ Hover effects (scale, shadow)
+✅ Counter animations
+✅ Smooth scroll
+✅ Gradient button hovers
+✅ Mobile menu slide-in
+✅ Parallax hero background
+
+TECHNICAL:
+- File: resources/views/welcome.blade.php
+- RTL: dir="rtl" lang="ar"
+- Responsive: mobile-first
+- Alpine.js for interactions
+- Heroicons for icons
+- Accessible (ARIA, keyboard nav)
+- Google Fonts: Cairo
+- Images: Unsplash placeholders
+
+DESIGN STYLE:
+Modern SaaS-like (Stripe, Linear, Vercel) but academic theme
+Clean, professional, trustworthy, inspiring
+
+CONTENT TONE:
+Professional Arabic, welcoming, action-oriented, benefit-focused
+
+OUTPUT:
+Complete Blade file with all sections, beautiful design, smooth animations, professional Arabic content. Make it look premium and modern.
+
+START CODING NOW.
+
