@@ -389,3 +389,4 @@ php artisan route:list --name=registrar
 **الحالة**: ✅ 83% Complete - Production-Ready Backend
 
 
+

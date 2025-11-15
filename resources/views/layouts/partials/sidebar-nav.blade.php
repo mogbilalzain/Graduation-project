@@ -70,6 +70,39 @@
     <span class="mr-auto bg-blue-500/20 text-blue-300 text-xs font-bold px-2.5 py-1 rounded-lg">{{ $termsCount }}</span>
 </a>
 
+<!-- Section: القبول والتسجيل -->
+<div class="pt-4 pb-2">
+    <p class="px-4 text-xs font-bold text-slate-500 uppercase tracking-wider">القبول والتسجيل</p>
+</div>
+
+<a href="{{ route('admin.form-templates.index') }}" class="sidebar-link {{ request()->routeIs('admin.form-templates.*') ? 'active bg-slate-800/70' : '' }} group flex items-center px-4 py-3.5 text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/50 rounded-2xl transition-all duration-300">
+    <div class="w-10 h-10 bg-orange-500/10 rounded-xl flex items-center justify-center ml-3 group-hover:bg-orange-500/20 group-hover:scale-110 transition-all duration-300">
+        <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+        </svg>
+    </div>
+    <span>الاستمارات</span>
+    @php
+        $formTemplatesCount = \App\Models\FormTemplate::count();
+    @endphp
+    <span class="mr-auto bg-orange-500/20 text-orange-300 text-xs font-bold px-2.5 py-1 rounded-lg">{{ $formTemplatesCount }}</span>
+</a>
+
+<a href="{{ route('admin.applicants.index') }}" class="sidebar-link {{ request()->routeIs('admin.applicants.*') ? 'active bg-slate-800/70' : '' }} group flex items-center px-4 py-3.5 text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/50 rounded-2xl transition-all duration-300">
+    <div class="w-10 h-10 bg-teal-500/10 rounded-xl flex items-center justify-center ml-3 group-hover:bg-teal-500/20 group-hover:scale-110 transition-all duration-300">
+        <svg class="w-5 h-5 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+        </svg>
+    </div>
+    <span>الطلبات المقدمة</span>
+    @php
+        $pendingCount = \App\Models\Applicant::where('status', 'pending')->count();
+    @endphp
+    @if($pendingCount > 0)
+    <span class="mr-auto bg-red-500/20 text-red-300 text-xs font-bold px-2.5 py-1 rounded-lg animate-pulse">{{ $pendingCount }}</span>
+    @endif
+</a>
+
 <!-- Section: التقارير والإحصائيات -->
 <div class="pt-4 pb-2">
     <p class="px-4 text-xs font-bold text-slate-500 uppercase tracking-wider">التقارير والإحصائيات</p>

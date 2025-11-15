@@ -11,6 +11,7 @@ class Applicant extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
+        'form_template_id',
         'first_name',
         'last_name',
         'email',
@@ -51,6 +52,11 @@ class Applicant extends Model
     }
 
     // Relationships
+    public function formTemplate()
+    {
+        return $this->belongsTo(FormTemplate::class);
+    }
+
     public function program()
     {
         return $this->belongsTo(Program::class);

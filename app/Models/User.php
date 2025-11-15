@@ -26,6 +26,8 @@ class User extends Authenticatable
         'address',
         'date_of_birth',
         'gender',
+        'must_change_password',
+        'password_changed_at',
     ];
 
     /**
@@ -49,6 +51,8 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'date_of_birth' => 'date',
+            'must_change_password' => 'boolean',
+            'password_changed_at' => 'datetime',
         ];
     }
 

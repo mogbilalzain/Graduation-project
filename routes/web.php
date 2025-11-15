@@ -246,3 +246,48 @@ Route::prefix('instructor')->name('instructor.')->middleware(['auth', 'role:facu
 Route::get('/password/reset', function () {
     return 'Password reset page - to be implemented';
 })->name('password.request');
+
+/*
+|--------------------------------------------------------------------------
+| Password Change Routes (TASK-FORM-TEMPLATES)
+|--------------------------------------------------------------------------
+*/
+use App\Http\Controllers\Auth\PasswordChangeController;
+
+Route::middleware('auth')->group(function () {
+    Route::get('/password/change', [PasswordChangeController::class, 'showChangeForm'])->name('password.change');
+    Route::post('/password/change', [PasswordChangeController::class, 'update'])->name('password.update');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Form Templates & Application Management (TASK-FORM-TEMPLATES)
+|--------------------------------------------------------------------------
+*/
+use App\Http\Controllers\Admin\FormTemplateController;
+use App\Http\Controllers\Admin\ApplicantReviewController;
+use App\Http\Controllers\Public\ApplicationController as PublicApplicationController;
+
+// Public Application Forms (New Dynamic Form Templates)
+Route::prefix('form')->name('form.')->group(function () {
+    Route::get('/{slug}', [PublicApplicationController::class, 'show'])->name('show');
+    Route::post('/{slug}', [PublicApplicationController::class, 'store'])->name('store');
+    Route::get('/{slug}/thanks/{id?}', [PublicApplicationController::class, 'thanks'])->name('thanks');
+});
+
+// Admin - Form Templates Management
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::resource('form-templates', FormTemplateController::class);
+    Route::post('form-templates/{formTemplate}/toggle', [FormTemplateController::class, 'toggle'])->name('form-templates.toggle');
+    Route::post('form-templates/{formTemplate}/change-status', [FormTemplateController::class, 'changeStatus'])->name('form-templates.change-status');
+});
+
+// Admin/Staff - Applicant Review
+Route::middleware(['auth', 'role:admin|staff'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('applicants', [ApplicantReviewController::class, 'index'])->name('applicants.index');
+    Route::get('applicants/{applicant}', [ApplicantReviewController::class, 'show'])->name('applicants.show');
+    Route::post('applicants/{applicant}/approve', [ApplicantReviewController::class, 'approve'])->name('applicants.approve');
+    Route::post('applicants/{applicant}/reject', [ApplicantReviewController::class, 'reject'])->name('applicants.reject');
+    Route::post('applicants/{applicant}/under-review', [ApplicantReviewController::class, 'underReview'])->name('applicants.under-review');
+    Route::post('applicants/{applicant}/waitlist', [ApplicantReviewController::class, 'waitlist'])->name('applicants.waitlist');
+});
