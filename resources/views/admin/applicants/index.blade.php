@@ -5,6 +5,29 @@
 
 @section('content')
 <div class="space-y-6">
+    <!-- Flash Messages -->
+    @if(session('success'))
+    <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded-lg shadow-md" role="alert">
+        <div class="flex items-center">
+            <svg class="w-6 h-6 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <p>{{ session('success') }}</p>
+        </div>
+    </div>
+    @endif
+
+    @if(session('error'))
+    <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-lg shadow-md" role="alert">
+        <div class="flex items-center">
+            <svg class="w-6 h-6 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <p>{{ session('error') }}</p>
+        </div>
+    </div>
+    @endif
+
     <!-- Header -->
     <div class="flex justify-between items-center">
         <div>
@@ -102,7 +125,7 @@
                 <label class="block text-sm font-semibold text-gray-700 mb-2">الحالة</label>
                 <select name="status" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                     <option value="">الكل</option>
-                    <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>جديدة</option>
+                    <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>جديدة (بانتظار المراجعة)</option>
                     <option value="under_review" {{ request('status') == 'under_review' ? 'selected' : '' }}>تحت المراجعة</option>
                     <option value="accepted" {{ request('status') == 'accepted' ? 'selected' : '' }}>موافق عليها</option>
                     <option value="rejected" {{ request('status') == 'rejected' ? 'selected' : '' }}>مرفوضة</option>
@@ -186,8 +209,10 @@
                             <td class="px-6 py-4">
                                 @php
                                     $statusConfig = [
+                                        'pending' => ['color' => 'blue', 'label' => 'جديد'],
                                         'submitted' => ['color' => 'blue', 'label' => 'جديد'],
                                         'under_review' => ['color' => 'yellow', 'label' => 'تحت المراجعة'],
+                                        'accepted' => ['color' => 'green', 'label' => 'موافق عليه'],
                                         'approved' => ['color' => 'green', 'label' => 'موافق عليه'],
                                         'rejected' => ['color' => 'red', 'label' => 'مرفوض'],
                                         'waitlisted' => ['color' => 'purple', 'label' => 'قائمة الانتظار'],

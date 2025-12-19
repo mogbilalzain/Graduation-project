@@ -17,15 +17,21 @@ class ApplicationApprovedMail extends Mailable
     public Applicant $applicant;
     public string $temporaryPassword;
     public User $user;
+    public string $universityEmail;
 
     /**
      * Create a new message instance.
      */
-    public function __construct(Applicant $applicant, string $temporaryPassword, User $user)
-    {
+    public function __construct(
+        Applicant $applicant,
+        string $temporaryPassword,
+        User $user,
+        ?string $universityEmail = null
+    ) {
         $this->applicant = $applicant;
         $this->temporaryPassword = $temporaryPassword;
         $this->user = $user;
+        $this->universityEmail = $universityEmail ?? $user->email;
     }
 
     /**
@@ -34,7 +40,7 @@ class ApplicationApprovedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'تمت الموافقة على طلبك - بيانات الدخول - Application Approved',
+            subject: '🎉 تمت الموافقة على طلبك - بيانات الدخول | Application Approved - Login Credentials',
         );
     }
 

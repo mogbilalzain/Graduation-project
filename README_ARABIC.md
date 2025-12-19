@@ -390,3 +390,7 @@ php artisan route:list --name=registrar
 
 
 
+
+
+
+

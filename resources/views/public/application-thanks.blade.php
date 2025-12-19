@@ -117,7 +117,7 @@
                     <h3 class="text-sm font-bold text-gray-900 mb-3">هل لديك استفسارات؟</h3>
                     <div class="space-y-2 text-sm text-gray-600">
                         <p>📧 <a href="mailto:admissions@university.edu" class="text-blue-600 hover:underline">admissions@university.edu</a></p>
-                        <p>📱 +966 XX XXX XXXX</p>
+                        <p>📱 +249 XX XXX XXXX</p>
                         <p>🕐 ساعات العمل: الأحد - الخميس (8:00 ص - 4:00 م)</p>
                     </div>
                 </div>

@@ -1,57 +1,102 @@
 <x-mail::message>
-# 🎉 تمت الموافقة على طلبك!
-# 🎉 Your Application Has Been Approved!
+# 🎉 تهانينا! تمت الموافقة على طلبك
+# 🎉 Congratulations! Your Application Has Been Approved
+
+---
 
 مرحباً **{{ $applicant->full_name }}**,  
 Hello **{{ $applicant->full_name }}**,
 
-نسعد بإبلاغك أنه تمت الموافقة على طلبك للالتحاق ببرنامج **{{ $applicant->program->name }}**!  
-We are pleased to inform you that your application for **{{ $applicant->program->name }}** program has been approved!
+يسعدنا إبلاغك أنه تمت الموافقة على طلب التحاقك ببرنامج **{{ $applicant->program->name }}** في جامعة النصر!  
+We are pleased to inform you that your application for **{{ $applicant->program->name }}** program at Al-Nasr University has been approved!
 
-## بيانات الدخول للنظام / Login Credentials
+---
 
-تم إنشاء حساب لك في نظام الجامعة. يمكنك الآن تسجيل الدخول باستخدام البيانات التالية:  
-An account has been created for you in the university system. You can now log in using the following credentials:
+## 📧 بيانات الدخول للنظام الأكاديمي
+## 📧 Academic System Login Credentials
 
-- **البريد الإلكتروني / Email:** {{ $user->email }}
-- **كلمة المرور المؤقتة / Temporary Password:** `{{ $temporaryPassword }}`
+تم إنشاء حساب جامعي لك. يمكنك الآن تسجيل الدخول باستخدام البيانات التالية:  
+A university account has been created for you. You can now log in using the following credentials:
+
+<x-mail::panel>
+### البريد الجامعي / University Email
+**{{ $universityEmail }}**
+
+---
+
+### كلمة المرور المؤقتة / Temporary Password
+`{{ $temporaryPassword }}`
+</x-mail::panel>
 
 <x-mail::button :url="route('student.login')" color="success">
-تسجيل الدخول / Login Now
+🔐 تسجيل الدخول الآن / Login Now
 </x-mail::button>
 
-## ⚠️ مهم جداً / Very Important
+---
 
-**يجب عليك تغيير كلمة المرور المؤقتة فوراً بعد تسجيل الدخول للمرة الأولى.**  
-**You must change your temporary password immediately after your first login.**
+## ⚠️ تعليمات أمنية مهمة جداً
+## ⚠️ Very Important Security Instructions
 
-- لن تتمكن من الوصول إلى أي خدمات حتى تقوم بتغيير كلمة المرور
-- لا تشارك كلمة المرور مع أي شخص
-- احفظ كلمة المرور الجديدة في مكان آمن
+<x-mail::panel>
+**يجب عليك تغيير كلمة المرور المؤقتة فوراً بعد تسجيل الدخول للمرة الأولى!**  
+**You must change your temporary password immediately after your first login!**
 
-- You will not be able to access any services until you change your password
-- Do not share your password with anyone
-- Keep your new password in a safe place
+- 🔒 لن تتمكن من الوصول إلى خدمات الطالب حتى تغيّر كلمة المرور
+- 🚫 لا تشارك كلمة المرور أو بريدك الجامعي مع أي شخص
+- 💾 احفظ كلمة المرور الجديدة في مكان آمن
+- 📧 استخدم بريدك الجامعي للتواصل الرسمي
 
-## الخطوات التالية / Next Steps
+---
 
-1. سجل الدخول إلى النظام / Log in to the system
-2. غيّر كلمة المرور المؤقتة / Change your temporary password
-3. أكمل بياناتك الشخصية / Complete your personal information
-4. سجّل في المقررات الدراسية / Register for courses
+- 🔒 You will not be able to access student services until you change your password
+- 🚫 Do not share your password or university email with anyone
+- 💾 Keep your new password in a safe place
+- 📧 Use your university email for official communication
+</x-mail::panel>
 
-## تواصل معنا / Contact Us
+---
 
-إذا واجهت أي مشاكل في تسجيل الدخول، يرجى التواصل معنا:  
-If you encounter any problems logging in, please contact us:
+## 📋 الخطوات التالية
+## 📋 Next Steps
 
-- البريد الإلكتروني / Email: support@university.edu
-- الهاتف / Phone: +966 XX XXX XXXX
+| الخطوة | التفاصيل |
+|--------|----------|
+| 1️⃣ | سجّل الدخول إلى النظام الأكاديمي باستخدام بريدك الجامعي |
+| 2️⃣ | غيّر كلمة المرور المؤقتة إلى كلمة مرور قوية خاصة بك |
+| 3️⃣ | أكمل بياناتك الشخصية والأكاديمية |
+| 4️⃣ | تصفّح المقررات المتاحة للفصل الدراسي |
+| 5️⃣ | سجّل في المقررات الدراسية المطلوبة |
 
-مرحباً بك في جامعتنا!  
-Welcome to our university!
+| Step | Details |
+|------|---------|
+| 1️⃣ | Log in to the academic system using your university email |
+| 2️⃣ | Change temporary password to your own strong password |
+| 3️⃣ | Complete your personal and academic information |
+| 4️⃣ | Browse available courses for the semester |
+| 5️⃣ | Register for required courses |
 
-تحياتنا,  
+---
+
+## 📞 التواصل معنا / Contact Us
+
+إذا واجهت أي مشاكل في تسجيل الدخول أو لديك أي استفسارات:  
+If you encounter any problems logging in or have any questions:
+
+- 📧 **البريد الإلكتروني / Email:** support@alnasr.edu
+- 📞 **الهاتف / Phone:** +249 XX XXX XXXX
+- 🏢 **مكتب القبول والتسجيل / Admissions Office:** الأحد - الخميس (8:00 ص - 4:00 م)
+
+---
+
+## 🎓 مرحباً بك في جامعة النصر!
+## 🎓 Welcome to Al-Nasr University!
+
+نتمنى لك رحلة أكاديمية موفقة ومليئة بالنجاح والتميز.  
+We wish you a successful academic journey full of achievements and excellence.
+
+مع أطيب التحيات,  
 Best regards,  
+**فريق القبول والتسجيل**  
+**Admissions & Registration Team**  
 **{{ config('app.name') }}**
 </x-mail::message>

@@ -41,10 +41,11 @@ class FacultyController extends Controller
         ]);
 
         // Create user
+        // Note: Don't use Hash::make() - User model has 'password' => 'hashed' cast
         $user = User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
-            'password' => Hash::make($validated['password']),
+            'password' => $validated['password'], // Will be auto-hashed by model cast
             'phone' => $validated['phone'] ?? null,
             'address' => $validated['address'] ?? null,
             'date_of_birth' => $validated['date_of_birth'],

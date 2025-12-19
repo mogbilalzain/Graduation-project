@@ -86,9 +86,10 @@ class StudentProfileController extends Controller
         }
 
         // Update password if provided
+        // Note: Don't use Hash::make() - User model has 'password' => 'hashed' cast
         if ($request->filled('password')) {
             $changes['password'] = ['old' => '***', 'new' => '*** (changed)'];
-            $user->password = Hash::make($validated['password']);
+            $user->password = $validated['password']; // Will be auto-hashed by model cast
         }
 
         $user->save();

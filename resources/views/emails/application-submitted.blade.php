@@ -28,7 +28,7 @@ Your application will be reviewed by our admissions committee, and we will notif
 If you have any questions, please contact us:
 
 - البريد الإلكتروني / Email: admissions@university.edu
-- الهاتف / Phone: +966 XX XXX XXXX
+- الهاتف / Phone: +249 XX XXX XXXX
 
 شكراً لاختيارك جامعتنا!  
 Thank you for choosing our university!

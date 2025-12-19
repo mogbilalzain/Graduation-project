@@ -12,9 +12,12 @@ class Applicant extends Model
 
     protected $fillable = [
         'form_template_id',
+        'user_id',
+        'student_id',
         'first_name',
         'last_name',
         'email',
+        'university_email',
         'phone',
         'date_of_birth',
         'gender',
@@ -72,9 +75,35 @@ class Applicant extends Model
         return $this->belongsTo(User::class, 'reviewed_by');
     }
 
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function student()
+    {
+        return $this->belongsTo(Student::class);
+    }
+
     public function documents()
     {
         return $this->hasMany(Document::class);
+    }
+
+    /**
+     * Check if applicant already has an account created
+     */
+    public function hasAccountCreated(): bool
+    {
+        return $this->user_id !== null;
+    }
+
+    /**
+     * Check if applicant is already approved
+     */
+    public function isApproved(): bool
+    {
+        return $this->status === 'accepted';
     }
 
     // Helper methods

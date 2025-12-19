@@ -1,4 +1,4 @@
-@extends('layouts.student')
+@extends('layouts.student-layout')
 
 @section('title', 'الدرجات والتقدم الأكاديمي')
 

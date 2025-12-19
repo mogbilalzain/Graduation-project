@@ -146,7 +146,7 @@
             <div class="flex items-center justify-between">
                 <!-- Logo -->
                 <div class="flex items-center space-x-3 space-x-reverse">
-                    <img src="{{ asset('build/assets/img/logo.png') }}" 
+                    <img src="{{ asset('logo/logo.png')}}" 
                          alt="جامعة النصر التقنية" 
                          class="h-16 w-auto object-contain">
                     <div>
@@ -254,7 +254,7 @@
                 <div class="fade-in" style="animation-delay: 0.3s;">
                     <div class="relative">
                         <!--build/assets/img/hero.jpeg https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&h=600&fit -->
-                        <img src="build/assets/img/hero2.jpeg" 
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&h=600&fit" 
                              alt="Educational Illustration" 
                              class="rounded-2xl shadow-2xl w-full"
                              loading="lazy">
@@ -680,7 +680,7 @@
                 <!-- University Info -->
                 <div>
                     <div class="flex items-center space-x-3 space-x-reverse mb-4">
-                        <img src="{{ asset('build/assets/img/logo.png') }}" 
+                        <img src="{{ asset('logo/logo.png') }}" 
                              alt="جامعة النصر التقنية" 
                              class="h-12 w-auto object-contain bg-white rounded-lg p-1">
                         <h3 class="text-xl font-bold">جامعة النصر التقنية</h3>
@@ -726,7 +726,7 @@
                         </li>
                         <li class="flex items-center gap-3">
                             <i class="fas fa-phone text-blue-400"></i>
-                            <span class="text-gray-400" dir="ltr">+966 11 234 5678</span>
+                            <span class="text-gray-400" dir="ltr">+249 11 234 5678</span>
                         </li>
                         <li class="flex items-center gap-3">
                             <i class="fas fa-envelope text-blue-400"></i>

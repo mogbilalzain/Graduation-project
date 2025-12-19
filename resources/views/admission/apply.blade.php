@@ -37,7 +37,7 @@
                 <!-- Header -->
                 <div class="bg-gradient-to-l from-blue-600 to-cyan-600 px-8 py-12 text-white text-center">
                     <div class="w-24 h-24 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 p-2">
-                        <img src="{{ asset('build/assets/img/logo.png') }}" 
+                        <img src="{{ asset('logo/logo.png')}}" 
                              alt="جامعة النصر التقنية" 
                              class="w-full h-full object-contain">
                     </div>
@@ -101,7 +101,7 @@
                             📞 للتقديم حالياً، يرجى التواصل معنا:
                         </h3>
                         <div class="space-y-2 text-gray-700">
-                            <p><strong>الهاتف:</strong> <span dir="ltr">+966 11 234 5678</span></p>
+                            <p><strong>الهاتف:</strong> <span dir="ltr">+249 11 234 5678</span></p>
                             <p><strong>البريد الإلكتروني:</strong> admission@alnasr.edu.sa</p>
                             <p><strong>الزيارة:</strong> مكتب القبول والتسجيل - المبنى الإداري</p>
                         </div>

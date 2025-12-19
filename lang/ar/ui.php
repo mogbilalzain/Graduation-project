@@ -87,6 +87,9 @@ return [
     'rejected' => 'مرفوض',
     'completed' => 'مكتمل',
     'in_progress' => 'قيد التنفيذ',
+    'graduated' => 'متخرج',
+    'suspended' => 'موقوف',
+    'withdrawn' => 'منسحب',
     
     // Confirmations
     'are_you_sure' => 'هل أنت متأكد؟',
@@ -99,12 +102,14 @@ return [
     'updated_successfully' => 'تم التحديث بنجاح.',
     'deleted_successfully' => 'تم الحذف بنجاح.',
     'saved_successfully' => 'تم الحفظ بنجاح.',
+    'password_changed_successfully' => 'تم تغيير كلمة المرور بنجاح.',
     
     // Error Messages
     'error' => 'خطأ!',
     'something_went_wrong' => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.',
     'validation_errors' => 'حدثت بعض الأخطاء في البيانات المرسلة:',
     'permission_denied' => 'ليس لديك صلاحية لتنفيذ هذا الإجراء.',
+    'current_password_incorrect' => 'كلمة المرور الحالية غير صحيحة.',
     
     // Date & Time
     'today' => 'اليوم',
@@ -120,5 +125,129 @@ return [
     'last_day_to_add_drop' => 'آخر يوم للحذف والإضافة',
     'term_end' => 'نهاية الفصل الدراسي',
     'last_day_of_classes' => 'آخر يوم للدراسة',
+    
+    // Student Profile - Personal Information
+    'personal_information' => 'المعلومات الشخصية',
+    'academic_information' => 'المعلومات الأكاديمية',
+    'full_name' => 'الاسم الكامل',
+    'student_id' => 'الرقم الجامعي',
+    'email' => 'البريد الإلكتروني',
+    'phone' => 'رقم الهاتف',
+    'address' => 'العنوان',
+    'date_of_birth' => 'تاريخ الميلاد',
+    'gender' => 'الجنس',
+    'male' => 'ذكر',
+    'female' => 'أنثى',
+    'nationality' => 'الجنسية',
+    'national_id' => 'رقم الهوية الوطنية',
+    
+    // Student Profile - Academic
+    'gpa' => 'المعدل التراكمي',
+    'credits' => 'الساعات المكتسبة',
+    'academic_standing' => 'الحالة الأكاديمية',
+    'program' => 'البرنامج الدراسي',
+    'department' => 'القسم',
+    'admission_term' => 'فصل القبول',
+    'admission_year' => 'سنة القبول',
+    'current_level' => 'المستوى الحالي',
+    'expected_graduation' => 'تاريخ التخرج المتوقع',
+    'edit_profile' => 'تعديل الملف الشخصي',
+    
+    // Documents
+    'documents' => 'المستندات',
+    'uploaded' => 'مرفوع',
+    'missing' => 'مفقود',
+    'id_document' => 'صورة الهوية',
+    'photo' => 'الصورة الشخصية',
+    'high_school_certificate' => 'شهادة الثانوية',
+    
+    // Academic Standing Labels
+    'deans_list' => 'قائمة الشرف',
+    'good_standing' => 'وضع أكاديمي جيد',
+    'acceptable' => 'مقبول',
+    'probation' => 'إنذار أكاديمي',
+    'academic_suspension' => 'فصل أكاديمي',
+    
+    // Emergency Contact
+    'emergency_contact' => 'جهة الاتصال في حالات الطوارئ',
+    'emergency_contact_name' => 'اسم جهة الاتصال',
+    'emergency_contact_phone' => 'رقم هاتف الطوارئ',
+    'emergency_contact_relationship' => 'صلة القرابة',
+    'father' => 'الأب',
+    'mother' => 'الأم',
+    'brother' => 'الأخ',
+    'sister' => 'الأخت',
+    'spouse' => 'الزوج/الزوجة',
+    'other' => 'أخرى',
+    
+    // Preferences
+    'preferences' => 'التفضيلات',
+    'preferred_language' => 'اللغة المفضلة',
+    'notification_preferences' => 'تفضيلات الإشعارات',
+    'email_notifications' => 'إشعارات البريد الإلكتروني',
+    'sms_notifications' => 'إشعارات الرسائل النصية',
+    'push_notifications' => 'إشعارات المتصفح',
+    
+    // Course Registration
+    'registered_courses' => 'المقررات المسجلة',
+    'available_courses' => 'المقررات المتاحة',
+    'course_code' => 'رمز المقرر',
+    'course_name' => 'اسم المقرر',
+    'credit_hours' => 'الساعات المعتمدة',
+    'section' => 'الشعبة',
+    'instructor' => 'المحاضر',
+    'room' => 'القاعة',
+    'time' => 'الوقت',
+    'days' => 'الأيام',
+    
+    // Days of Week
+    'saturday' => 'السبت',
+    'sunday' => 'الأحد',
+    'monday' => 'الاثنين',
+    'tuesday' => 'الثلاثاء',
+    'wednesday' => 'الأربعاء',
+    'thursday' => 'الخميس',
+    'friday' => 'الجمعة',
+    
+    // Grade Related
+    'grade' => 'الدرجة',
+    'letter_grade' => 'التقدير',
+    'grade_points' => 'نقاط الدرجة',
+    'cumulative_gpa' => 'المعدل التراكمي',
+    'term_gpa' => 'المعدل الفصلي',
+    'credits_earned' => 'الساعات المكتسبة',
+    'credits_attempted' => 'الساعات المحاولة',
+    'completion_rate' => 'نسبة الإنجاز',
+    
+    // Schedule Related
+    'weekly_schedule' => 'الجدول الأسبوعي',
+    'daily_schedule' => 'جدول اليوم',
+    'export_pdf' => 'تصدير PDF',
+    'export_calendar' => 'تصدير للتقويم',
+    'no_classes' => 'لا توجد محاضرات',
+    'conflict_warning' => 'تحذير: تعارض في الجدول',
+    
+    // Quick Actions
+    'quick_actions' => 'إجراءات سريعة',
+    'register_new_course' => 'تسجيل مقرر جديد',
+    'view_schedule' => 'عرض الجدول',
+    'view_grades' => 'مراجعة الدرجات',
+    'gpa_calculator' => 'حاسبة المعدل',
+    'degree_audit' => 'مراجعة التخرج',
+    
+    // Notifications
+    'notifications' => 'الإشعارات',
+    'no_notifications' => 'لا توجد إشعارات',
+    'mark_all_read' => 'تحديد الكل كمقروء',
+    
+    // Misc
+    'current_semester' => 'الفصل الدراسي الحالي',
+    'total' => 'الإجمالي',
+    'required' => 'مطلوب',
+    'optional' => 'اختياري',
+    'elective' => 'اختياري',
+    'core' => 'إجباري',
+    'prerequisite' => 'متطلب سابق',
+    'corequisite' => 'متطلب مرافق',
 ];
 

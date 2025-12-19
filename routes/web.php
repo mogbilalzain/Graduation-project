@@ -29,6 +29,11 @@ Route::get('/', function () {
     return view('landing');
 })->name('landing');
 
+// Unified Login Page (for both students and staff)
+Route::middleware('guest')->get('/login', function () {
+    return view('auth.unified-login');
+})->name('login');
+
 // Old welcome page (if needed)
 Route::get('/welcome-old', function () {
     return view('welcome');
@@ -182,6 +187,18 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
         Route::get('/', [AuditLogController::class, 'index'])->name('index');
         Route::get('/{log}', [AuditLogController::class, 'show'])->name('show');
         Route::get('/export/csv', [AuditLogController::class, 'export'])->name('export');
+    });
+
+    // Students Management
+    Route::prefix('students')->name('students.')->group(function () {
+        Route::get('/', [\App\Http\Controllers\Admin\StudentController::class, 'index'])->name('index');
+        Route::get('/export', [\App\Http\Controllers\Admin\StudentController::class, 'export'])->name('export');
+        Route::get('/{student}', [\App\Http\Controllers\Admin\StudentController::class, 'show'])->name('show');
+        Route::get('/{student}/edit', [\App\Http\Controllers\Admin\StudentController::class, 'edit'])->name('edit');
+        Route::put('/{student}', [\App\Http\Controllers\Admin\StudentController::class, 'update'])->name('update');
+        Route::delete('/{student}', [\App\Http\Controllers\Admin\StudentController::class, 'destroy'])->name('destroy');
+        Route::post('/{student}/status', [\App\Http\Controllers\Admin\StudentController::class, 'updateStatus'])->name('update-status');
+        Route::post('/{student}/reset-password', [\App\Http\Controllers\Admin\StudentController::class, 'resetPassword'])->name('reset-password');
     });
 });
 

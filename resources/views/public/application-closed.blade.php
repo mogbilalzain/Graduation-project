@@ -71,7 +71,7 @@
                     <h3 class="text-sm font-bold text-gray-900 mb-2">للاستفسار:</h3>
                     <div class="space-y-1 text-sm text-gray-600">
                         <p>📧 admissions@university.edu</p>
-                        <p>📱 +966 XX XXX XXXX</p>
+                        <p>📱 +249 XX XXX XXXX</p>
                     </div>
                 </div>
 

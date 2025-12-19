@@ -103,6 +103,19 @@
     @endif
 </a>
 
+<a href="{{ route('admin.students.index') }}" class="sidebar-link {{ request()->routeIs('admin.students.*') ? 'active bg-slate-800/70' : '' }} group flex items-center px-4 py-3.5 text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/50 rounded-2xl transition-all duration-300">
+    <div class="w-10 h-10 bg-emerald-500/10 rounded-xl flex items-center justify-center ml-3 group-hover:bg-emerald-500/20 group-hover:scale-110 transition-all duration-300">
+        <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+        </svg>
+    </div>
+    <span>إدارة الطلاب</span>
+    @php
+        $studentsCount = \App\Models\Student::count();
+    @endphp
+    <span class="mr-auto bg-emerald-500/20 text-emerald-300 text-xs font-bold px-2.5 py-1 rounded-lg">{{ $studentsCount }}</span>
+</a>
+
 <!-- Section: التقارير والإحصائيات -->
 <div class="pt-4 pb-2">
     <p class="px-4 text-xs font-bold text-slate-500 uppercase tracking-wider">التقارير والإحصائيات</p>

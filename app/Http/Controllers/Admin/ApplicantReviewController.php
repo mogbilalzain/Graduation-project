@@ -83,7 +83,7 @@ class ApplicantReviewController extends Controller
      */
     public function show(Applicant $applicant): View
     {
-        $applicant->load(['program', 'term', 'reviewer', 'documents', 'formTemplate']);
+        $applicant->load(['program', 'term', 'reviewer', 'documents', 'formTemplate', 'user', 'student']);
 
         return view('admin.applicants.show', compact('applicant'));
     }
@@ -104,9 +104,9 @@ class ApplicantReviewController extends Controller
                 $request->notes
             );
 
-            return redirect()->route('admin.applicants.index')
-                ->with('success', 'تمت الموافقة على الطلب وتم إرسال بيانات الدخول للمتقدم')
-                ->with('info', 'كلمة المرور المؤقتة: ' . $result['password']);
+            return redirect()->route('admin.applicants.show', $applicant)
+                ->with('success', 'تمت الموافقة على الطلب بنجاح! تم إنشاء حساب الطالب وإرسال بيانات الدخول للمتقدم.')
+                ->with('info', 'البريد الجامعي: ' . $result['university_email']);
 
         } catch (\Exception $e) {
             return redirect()->back()

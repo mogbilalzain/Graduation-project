@@ -91,7 +91,13 @@
 
             <!-- Logout Option -->
             <div class="text-center">
-                <form method="POST" action="{{ route('logout') }}">
+                @php
+                    $logoutRoute = 'student.logout';
+                    if (auth()->user()->hasRole('admin') || auth()->user()->hasRole('registrar')) {
+                        $logoutRoute = 'staff.logout';
+                    }
+                @endphp
+                <form method="POST" action="{{ route($logoutRoute) }}">
                     @csrf
                     <button type="submit" class="text-sm text-gray-600 hover:text-gray-900 underline">
                         تسجيل الخروج

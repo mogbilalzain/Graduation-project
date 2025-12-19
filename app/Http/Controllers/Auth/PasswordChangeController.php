@@ -17,7 +17,6 @@ class PasswordChangeController extends Controller
     public function __construct(TemporaryPasswordService $passwordService)
     {
         $this->passwordService = $passwordService;
-        $this->middleware('auth');
     }
 
     /**

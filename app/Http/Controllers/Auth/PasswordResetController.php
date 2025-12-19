@@ -77,8 +77,9 @@ class PasswordResetController extends Controller
         $status = Password::reset(
             $request->only('email', 'password', 'password_confirmation', 'token'),
             function ($user, $password) {
+                // Note: Don't use Hash::make() - User model has 'password' => 'hashed' cast
                 $user->forceFill([
-                    'password' => Hash::make($password)
+                    'password' => $password // Will be auto-hashed by model cast
                 ])->setRememberToken(Str::random(60));
 
                 $user->save();

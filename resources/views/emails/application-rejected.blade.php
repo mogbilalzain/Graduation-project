@@ -36,7 +36,7 @@ Unfortunately, your application was not accepted at this stage.
 If you have any questions or need more information:
 
 - البريد الإلكتروني / Email: admissions@university.edu
-- الهاتف / Phone: +966 XX XXX XXXX
+- الهاتف / Phone: +249 XX XXX XXXX
 
 نتمنى لك التوفيق في مسيرتك الأكاديمية!  
 We wish you success in your academic journey!

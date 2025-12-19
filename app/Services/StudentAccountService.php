@@ -19,10 +19,11 @@ class StudentAccountService
     {
         return DB::transaction(function () use ($applicant) {
             // Step 1: Create User Account
+            // Note: Don't use Hash::make() - User model has 'password' => 'hashed' cast
             $user = User::create([
                 'name' => $applicant->full_name,
                 'email' => $applicant->email,
-                'password' => Hash::make($this->generateTemporaryPassword()),
+                'password' => $this->generateTemporaryPassword(), // Will be auto-hashed by model cast
                 'email_verified_at' => null, // Will be verified on first login
             ]);
 

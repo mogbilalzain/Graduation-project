@@ -17,7 +17,7 @@
         <div class="max-w-4xl mx-auto px-4">
             <!-- Header -->
             <div class="bg-white rounded-lg shadow-md p-8 mb-8 text-center">
-                <img src="{{ asset('build/assets/img/logo.png') }}" alt="جامعة النصر التقنية" class="h-20 mx-auto mb-4">
+                <img src="{{ asset('logo/logo.png') }}" alt="جامعة النصر التقنية" class="h-20 mx-auto mb-4">
                 <h1 class="text-3xl font-bold text-blue-900 mb-2">طلب القبول الإلكتروني</h1>
                 <p class="text-gray-600">جامعة النصر التقنية - القبول والتسجيل</p>
             </div>
@@ -141,6 +141,10 @@
     </div>
 </body>
 </html>
+
+
+
+
 
 
 

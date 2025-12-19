@@ -5,6 +5,49 @@
 
 @section('content')
 <div class="max-w-6xl mx-auto space-y-6">
+    <!-- Flash Messages -->
+    @if(session('success'))
+    <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded-lg shadow-md" role="alert">
+        <div class="flex items-center">
+            <svg class="w-6 h-6 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <div>
+                <p class="font-bold">نجاح!</p>
+                <p>{{ session('success') }}</p>
+            </div>
+        </div>
+        @if(session('info'))
+        <p class="mt-2 text-sm bg-green-50 p-2 rounded font-mono">{{ session('info') }}</p>
+        @endif
+    </div>
+    @endif
+
+    @if(session('error'))
+    <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-lg shadow-md" role="alert">
+        <div class="flex items-center">
+            <svg class="w-6 h-6 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <div>
+                <p class="font-bold">خطأ!</p>
+                <p>{{ session('error') }}</p>
+            </div>
+        </div>
+    </div>
+    @endif
+
+    @if($errors->any())
+    <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-lg shadow-md" role="alert">
+        <p class="font-bold">يرجى تصحيح الأخطاء التالية:</p>
+        <ul class="list-disc list-inside mt-2">
+            @foreach($errors->all() as $error)
+            <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+    @endif
+
     <!-- Breadcrumb -->
     <div class="mb-6">
         <nav class="flex" aria-label="Breadcrumb">
@@ -47,8 +90,10 @@
             <div>
                 @php
                     $statusConfig = [
+                        'pending' => ['color' => 'blue', 'label' => 'جديد'],
                         'submitted' => ['color' => 'blue', 'label' => 'جديد'],
                         'under_review' => ['color' => 'yellow', 'label' => 'تحت المراجعة'],
+                        'accepted' => ['color' => 'green', 'label' => 'موافق عليه'],
                         'approved' => ['color' => 'green', 'label' => 'موافق عليه'],
                         'rejected' => ['color' => 'red', 'label' => 'مرفوض'],
                         'waitlisted' => ['color' => 'purple', 'label' => 'قائمة الانتظار'],
@@ -199,6 +244,86 @@
             </div>
             @endif
 
+            <!-- Student Account Info (for approved applicants) -->
+            @if($applicant->status == 'accepted' && $applicant->user_id)
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <div class="bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-4">
+                    <h3 class="text-lg font-bold text-white">
+                        <svg class="w-5 h-5 inline-block ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        بيانات الحساب المُنشأ
+                    </h3>
+                </div>
+                <div class="p-6 space-y-4">
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                        <div class="flex items-center mb-3">
+                            <svg class="w-5 h-5 text-green-600 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-green-800 font-bold">تم إنشاء حساب الطالب بنجاح</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div>
+                                <p class="text-xs text-gray-600 font-semibold uppercase">البريد الجامعي</p>
+                                <p class="mt-1 text-green-700 font-mono font-bold text-lg">{{ $applicant->university_email ?? $applicant->user->email }}</p>
+                            </div>
+                            @if($applicant->student)
+                            <div>
+                                <p class="text-xs text-gray-600 font-semibold uppercase">الرقم الجامعي</p>
+                                <p class="mt-1 text-gray-900 font-mono font-bold text-lg">{{ $applicant->student->student_id }}</p>
+                            </div>
+                            @endif
+                        </div>
+
+                        @if($applicant->student)
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4 pt-4 border-t border-green-200">
+                            <div>
+                                <p class="text-xs text-gray-600 font-semibold">تاريخ التسجيل</p>
+                                <p class="text-sm text-gray-900">{{ $applicant->student->enrollment_date ? $applicant->student->enrollment_date->format('Y-m-d') : 'غير محدد' }}</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-600 font-semibold">الحالة الأكاديمية</p>
+                                <p class="text-sm text-gray-900">
+                                    @php
+                                        $standingLabels = [
+                                            'good_standing' => 'وضع جيد',
+                                            'deans_list' => 'قائمة الشرف',
+                                            'probation' => 'إنذار أكاديمي',
+                                            'acceptable' => 'مقبول',
+                                            'suspension' => 'موقوف',
+                                        ];
+                                    @endphp
+                                    {{ $standingLabels[$applicant->student->academic_standing] ?? $applicant->student->academic_standing }}
+                                </p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-600 font-semibold">الفصل الدراسي</p>
+                                <p class="text-sm text-gray-900">{{ $applicant->student->current_semester ?? 1 }}</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-600 font-semibold">حالة الحساب</p>
+                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-semibold {{ $applicant->student->status == 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800' }}">
+                                    {{ $applicant->student->status == 'active' ? 'نشط' : $applicant->student->status }}
+                                </span>
+                            </div>
+                        </div>
+                        @endif
+                    </div>
+
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
+                        <p class="text-xs text-yellow-800">
+                            <svg class="w-4 h-4 inline-block ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <strong>ملاحظة:</strong> تم إرسال بيانات الدخول (البريد الجامعي وكلمة المرور المؤقتة) إلى البريد الشخصي للطالب: <span class="font-mono">{{ $applicant->email }}</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            @endif
+
             <!-- Review History -->
             @if($applicant->reviewed_at)
             <div class="bg-white rounded-lg shadow-md overflow-hidden">
@@ -231,7 +356,7 @@
         <!-- Sidebar Actions -->
         <div class="space-y-6">
             <!-- Action Buttons -->
-            @if(in_array($applicant->status, ['pending', 'under_review']))
+            @if(in_array($applicant->status, ['pending', 'submitted', 'under_review', 'waitlisted']) && !$applicant->hasAccountCreated())
             <div class="bg-white rounded-lg shadow-md p-6">
                 <h3 class="text-lg font-bold text-gray-900 mb-4">إجراءات المراجعة</h3>
                 

@@ -66,11 +66,11 @@ class ProfileController extends Controller
                 'notification_preferences' => $request->notification_preferences ?? [],
             ]);
 
-            // Log activity
-            activity()
-                ->performedOn($student)
-                ->causedBy(auth()->user())
-                ->log('profile_updated');
+            // Log activity (commented out - activity log package not installed)
+            // activity()
+            //     ->performedOn($student)
+            //     ->causedBy(auth()->user())
+            //     ->log('profile_updated');
 
             return redirect()->route('student.profile.show')
                 ->with('success', __('ui.profile_updated_successfully'));
@@ -102,11 +102,11 @@ class ProfileController extends Controller
 
             $student->update(['photo_path' => $path]);
 
-            // Log activity
-            activity()
-                ->performedOn($student)
-                ->causedBy(auth()->user())
-                ->log('photo_updated');
+            // Log activity (commented out - activity log package not installed)
+            // activity()
+            //     ->performedOn($student)
+            //     ->causedBy(auth()->user())
+            //     ->log('photo_updated');
 
             if ($request->ajax()) {
                 return response()->json([
@@ -154,12 +154,12 @@ class ProfileController extends Controller
 
             $student->update([$fieldName => $path]);
 
-            // Log activity
-            activity()
-                ->performedOn($student)
-                ->causedBy(auth()->user())
-                ->withProperties(['document_type' => $request->document_type])
-                ->log('document_updated');
+            // Log activity (commented out - activity log package not installed)
+            // activity()
+            //     ->performedOn($student)
+            //     ->causedBy(auth()->user())
+            //     ->withProperties(['document_type' => $request->document_type])
+            //     ->log('document_updated');
 
             return back()->with('success', __('ui.document_updated_successfully'));
 
@@ -186,15 +186,16 @@ class ProfileController extends Controller
         }
 
         try {
+            // Note: Don't use Hash::make() - User model has 'password' => 'hashed' cast
             $user->update([
-                'password' => Hash::make($request->password),
+                'password' => $request->password, // Will be auto-hashed by model cast
             ]);
 
-            // Log activity
-            activity()
-                ->performedOn($user)
-                ->causedBy($user)
-                ->log('password_changed');
+            // Log activity (commented out - activity log package not installed)
+            // activity()
+            //     ->performedOn($user)
+            //     ->causedBy($user)
+            //     ->log('password_changed');
 
             return back()->with('success', __('ui.password_changed_successfully'));
 

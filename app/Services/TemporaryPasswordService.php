@@ -57,10 +57,11 @@ class TemporaryPasswordService
         $plainPassword = $this->generate();
 
         // Create the user
+        // Note: Don't use Hash::make() here because User model has 'password' => 'hashed' cast
         $user = User::create([
             'name' => $data['name'],
             'email' => $data['email'],
-            'password' => Hash::make($plainPassword),
+            'password' => $plainPassword, // Will be auto-hashed by model cast
             'must_change_password' => true,
             'phone' => $data['phone'] ?? null,
             'address' => $data['address'] ?? null,
@@ -89,8 +90,9 @@ class TemporaryPasswordService
     {
         $plainPassword = $this->generate();
 
+        // Note: Don't use Hash::make() here because User model has 'password' => 'hashed' cast
         $user->update([
-            'password' => Hash::make($plainPassword),
+            'password' => $plainPassword, // Will be auto-hashed by model cast
             'must_change_password' => true,
             'password_changed_at' => null,
         ]);
@@ -118,8 +120,9 @@ class TemporaryPasswordService
      */
     public function markPasswordChanged(User $user, string $newPassword): void
     {
+        // Note: Don't use Hash::make() here because User model has 'password' => 'hashed' cast
         $user->update([
-            'password' => Hash::make($newPassword),
+            'password' => $newPassword, // Will be auto-hashed by model cast
             'must_change_password' => false,
             'password_changed_at' => now(),
         ]);
